@@ -6,7 +6,7 @@ services:
       target: dev
     image: mylocal/myaac:latest
     container_name: myaac
-    entrypoint: "/bin/sh -c \"composer install && chmod +x /app/docker_entrypoint.sh && /app/docker_entrypoint.sh\""
+    restart: unless-stopped
     volumes:
       - ".:/app:rwx"
     extra_hosts:
@@ -26,7 +26,7 @@ services:
       - MYSQL_USER=${MYSQL_USER:-user}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD:-password}
     ports:
-      - "3306:3306"
+      - "${MYSQL_PORT:-3306}:${MYSQL_PORT:-3306}"
     volumes:
       - db_volume:/var/lib/mysql
       - "./database/migrations/2026-01-01-00-00-01-create_database_with_tfs_base.sql:/docker-entrypoint-initdb.d/001_init.sql"
