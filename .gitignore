@@ -79,3 +79,4 @@ landing
 system/functions_custom.php
 
 .env
+package-lock.json
